@@ -53,14 +53,12 @@ public partial class MainPage : ContentPage
         questaoAtual = questaoAtual + 1;
         lbProgresso.Text = "Questão " + questaoAtual + "/" + TOTAL_QUESTOES;
 
-        // define o limite dos números conforme a dificuldade escolhida
         int limite = 10;
         if (pkDificuldade.SelectedIndex == 1)
             limite = 50;
         else if (pkDificuldade.SelectedIndex == 2)
             limite = 100;
 
-        // define a operação escolhida
         string operacaoEscolhida = pkOperacao.SelectedItem.ToString();
         if (operacaoEscolhida == "Adição")
             operacaoAtual = "+";
@@ -71,20 +69,17 @@ public partial class MainPage : ContentPage
         else
             operacaoAtual = "/";
 
-        // sorteia os números
         numero1 = rnd.Next(1, limite + 1);
         numero2 = rnd.Next(1, limite + 1);
 
         if (operacaoAtual == "/")
         {
-            // pra divisão dar sempre exata, montamos o número1 a partir do resultado
             numero2 = rnd.Next(1, 11);
             respostaCorreta = rnd.Next(1, limite + 1);
             numero1 = numero2 * respostaCorreta;
         }
         else if (operacaoAtual == "-")
         {
-            // evita resultado negativo na subtração
             if (numero2 > numero1)
             {
                 int troca = numero1;
@@ -118,8 +113,7 @@ public partial class MainPage : ContentPage
         lbTimer.Text = "Tempo: " + tempoRestante + "s";
         lbTimer.TextColor = Colors.Green;
 
-        // Dispatcher.StartTimer chama o código a cada 1 segundo
-        // e continua chamando enquanto o código retornar "true"
+   
         Dispatcher.StartTimer(TimeSpan.FromSeconds(1), () =>
         {
             tempoRestante = tempoRestante - 1;
@@ -134,10 +128,10 @@ public partial class MainPage : ContentPage
                 lbErrou.Text = "Erros: " + erros;
                 imR.Source = "errado.png";
                 NovaQuestao();
-                return false; // para o timer
+                return false;
             }
 
-            return true; // continua contando
+            return true;
         });
     }
 
@@ -158,14 +152,12 @@ public partial class MainPage : ContentPage
             lbAcertou.Text = "Acertos: " + acertos;
             imR.Source = "correto.png";
 
-            // pontos base conforme a dificuldade
             int pontosBase = 10;
             if (pkDificuldade.SelectedIndex == 1)
                 pontosBase = 20;
             else if (pkDificuldade.SelectedIndex == 2)
                 pontosBase = 30;
 
-            // bônus de velocidade = tempo que sobrou
             pontuacao = pontuacao + pontosBase + tempoRestante;
             lbPontuacao.Text = "Pontuação: " + pontuacao;
         }
